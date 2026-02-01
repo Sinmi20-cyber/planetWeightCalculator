@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="weightCalculator.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <video id="videoDiv" autoplay muted loop
+        src="C:\Users\FUNMI\Desktop\Javascript\assignments\calcWeightOnDiffPlanets\pinsaver-main-1769964422977.mp4"></video>
+    <div class="containerDiv">
+        <h3 style="text-align: center;">Calculate the weight of an object on the planet</h3>
+        <div class="topSection">
+            <input type="text" id="inputTag" placeholder="Please enter in the weight in kg:">
+            <div class="dropdownSection" style="display: flex; flex-direction: column;">
+                <select name="planets" id="listOfPlanets">
+                    <option value="mercury">Mercury</option>
+                    <option value="venus">Venus</option>
+                    <option value="earth">Earth</option>
+                    <option value="mars">Mars</option>
+                    <option value="jupiter">Jupiter</option>
+                    <option value="saturn">Saturn</option>
+                    <option value="uranus">Uranus</option>
+                    <option value="neptune">Neptune</option>
+                </select>
+            </div>
+            <button onclick="calculateWeight()" id="buttonStyle">Calculate weight</button>
+        </div>
+        <div class="bottomSection">
+            <img src="" alt="" style="width: 300px; height: 200px;" id="imageElement">
+            <div class="displaySection">
+                <p id="displayText"></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+<script>
+    let selectedOption = document.getElementById('listOfPlanets');
+    let inputTag = document.getElementById('inputTag')
+    let pTag = document.getElementById('displayText')
+    let imageElement = document.getElementById('imageElement')
+    imageElement.src = "default_image-removebg-preview.png"
+
+
+    function calculateWeight() {
+        let selectedElement = selectedOption.value
+        console.log(selectedElement);
+
+        let weightInGrammes = inputTag.value
+        console.log(weightInGrammes)
+
+        function getGravityValue() {
+            if (weightInGrammes.trim() === '' || isNaN(weightInGrammes)) {
+                alert('Please enter in a correct value.')
+                pTag.innerHTML = ''
+                return
+            }
+
+            if (selectedElement === 'mercury') {
+                imageElement.src = "mercury image.png"
+                return 3.70
+            }
+
+            if (selectedElement === 'venus') {
+                imageElement.src = "venus.png"
+                return 8.87
+            }
+
+            if (selectedElement === 'earth') {
+                imageElement.src = "earth.png"
+                return 9.81
+            }
+
+            if (selectedElement === 'mars') {
+                imageElement.src = "mars.png"
+                return 3.71
+            }
+
+            if (selectedElement === 'jupiter') {
+                imageElement.src = "jupiter.png"
+                return 24.79
+            }
+
+            if (selectedElement === 'saturn') {
+                imageElement.src = "saturn.png"
+                return 10.44
+            }
+
+            if (selectedElement === 'uranus') {
+                imageElement.src = "uranus.png"
+                return 8.87
+            }
+
+            if (selectedElement === 'neptune') {
+                imageElement.src = "neptune.png"
+                return 8.87
+            }
+        }
+
+        let weightInNewtons = getGravityValue() * weightInGrammes
+        let weightInNewtonsto2DP = weightInNewtons.toFixed(2)
+        pTag.innerHTML = `The objects weight on planet  is ${weightInNewtonsto2DP}`
+
+    }
+
+
+</script>
